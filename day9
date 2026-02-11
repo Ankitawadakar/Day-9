@@ -1,0 +1,54 @@
+import pandas as pd
+
+marks = pd.Series([78, 85, 92, 60, 88], index = ['A','B','C','D','E'])
+print(marks)
+
+mask = marks >=80
+print(mask)
+
+filtered_marks = marks[mask]
+print(filtered_marks)
+
+print(marks[marks>=80])
+print(marks[(marks >= 80 ) & (marks<90)])
+
+marks[marks <70] = 70
+print(marks)
+
+
+import pandas as pd
+
+# Create the Series with missing values
+grades = pd.Series([85, None, 92, 45, None, 78, 55])
+
+# Identify missing values
+missing_values = grades.isnull()
+
+# Fill missing values with 0
+filled_grades = grades.fillna(0)
+
+# Apply boolean mask to filter scores greater than 60
+filtered_grades = filled_grades[filled_grades > 60]
+
+# Output results
+print("Original Grades:\n")
+print(grades)
+
+
+import pandas as pd
+
+# Create the Series
+usernames = pd.Series([' Alice ', 'bOB', ' Charlie_Data ', 'daisy'])
+
+# Remove leading/trailing whitespace
+cleaned = usernames.str.strip()
+
+# Convert all names to lowercase
+cleaned = cleaned.str.lower()
+
+# Check which names contain the letter 'a'
+contains_a = cleaned.str.contains('a')
+
+# Output results
+print("Cleaned Usernames:\n")
+print(cleaned)
